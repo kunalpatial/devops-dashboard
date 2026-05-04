@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
+import { apiFetch } from "../config/api";
 
 const DEPLOY_INTERVAL_MS = 30000;
 const MAX_DEPLOYMENTS = 20;
-const API_BASE = "http://localhost:5000";
 
 function buildLogsText(data) {
   if (data?.logs != null && String(data.logs).trim()) {
@@ -67,9 +67,7 @@ const DeploymentPanel = () => {
   const fetchLogs = async (runId) => {
     setLogModal({ loading: true });
     try {
-      const response = await fetch(
-        `${API_BASE}/api/deployments/${runId}/logs`,
-      );
+      const response = await apiFetch(`/api/deployments/${runId}/logs`);
       const data = await response.json();
 
       if (!response.ok) {
@@ -111,7 +109,7 @@ const DeploymentPanel = () => {
 
   useEffect(() => {
     const fetchDeployments = () => {
-      fetch(`${API_BASE}/api/deployments`)
+      apiFetch("/api/deployments")
         .then((r) => r.json())
         .then((data) => {
           if (!Array.isArray(data)) return;

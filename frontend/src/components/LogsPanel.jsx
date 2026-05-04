@@ -1,20 +1,31 @@
-import {
-  useEffect,
-  useState,
-  useMemo,
-  useCallback,
-} from "react";
+import { useEffect, useState, useMemo, useCallback } from "react";
 import { useSearchParams } from "react-router-dom";
 import { toast } from "react-toastify";
+import { apiFetch } from "../config/api";
 
-const API_BASE = "http://localhost:5000";
 const POLL_MS = 45000;
 
 const FILTER_BTNS = [
-  { id: "all", label: "All", active: "border-brand-primary/50 bg-brand-primary/10 text-brand-primary" },
-  { id: "success", label: "Success", active: "border-accent-success/50 bg-accent-success/10 text-accent-success" },
-  { id: "failed", label: "Failed", active: "border-accent-danger/50 bg-accent-danger/10 text-accent-danger" },
-  { id: "running", label: "In progress", active: "border-accent-warning/50 bg-accent-warning/10 text-accent-warning" },
+  {
+    id: "all",
+    label: "All",
+    active: "border-brand-primary/50 bg-brand-primary/10 text-brand-primary",
+  },
+  {
+    id: "success",
+    label: "Success",
+    active: "border-accent-success/50 bg-accent-success/10 text-accent-success",
+  },
+  {
+    id: "failed",
+    label: "Failed",
+    active: "border-accent-danger/50 bg-accent-danger/10 text-accent-danger",
+  },
+  {
+    id: "running",
+    label: "In progress",
+    active: "border-accent-warning/50 bg-accent-warning/10 text-accent-warning",
+  },
 ];
 
 function OutcomeBadge({ run }) {
@@ -43,9 +54,7 @@ function OutcomeBadge({ run }) {
     ["timed_out", "cancelled", "action_required"].includes(run.conclusion)
   ) {
     return (
-      <span
-        className={`${base} border-red-500/40 bg-red-500/15 text-red-400`}
-      >
+      <span className={`${base} border-red-500/40 bg-red-500/15 text-red-400`}>
         Failed
       </span>
     );
@@ -103,12 +112,11 @@ export default function LogsPanel() {
 
   useEffect(() => {
     const load = () => {
-      fetch(`${API_BASE}/api/workflow-runs?per_page=50`)
+      apiFetch("/api/workflow-runs?per_page=50")
         .then((r) => r.json())
         .then((data) => {
           if (Array.isArray(data)) setRuns(data);
-          else if (data?.error)
-            toast.error(`Runs: ${data.error}`);
+          else if (data?.error) toast.error(`Runs: ${data.error}`);
         })
         .catch(() => toast.error("Could not load workflow runs."));
     };
@@ -135,9 +143,7 @@ export default function LogsPanel() {
     setActiveRunId(runId);
     setLogModal({ loading: true });
     try {
-      const response = await fetch(
-        `${API_BASE}/api/deployments/${runId}/logs`,
-      );
+      const response = await apiFetch(`/api/deployments/${runId}/logs`);
       const data = await response.json();
       if (!response.ok) {
         const message = data?.details || data?.error || "Unknown error";
@@ -226,11 +232,8 @@ export default function LogsPanel() {
         GitHub Actions logs
       </h3>
       <p className="text-sm text-text-secondary mb-5 leading-relaxed">
-        Recent workflow runs for{" "}
-        <code className="text-xs px-1.5 py-0.5 rounded bg-bg-deep border border-border-default text-brand-primary">
-          main.yml
-        </code>
-        . Open any completed run to fetch logs from GitHub.
+        Recent workflow runs for the selected repository. Open any completed run
+        to fetch logs from GitHub.
       </p>
 
       <div className="flex flex-wrap gap-2 mb-5">

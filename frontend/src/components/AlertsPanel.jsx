@@ -8,8 +8,7 @@ import {
   MdClose,
   MdOpenInNew,
 } from "react-icons/md";
-
-const API_BASE = "http://localhost:5000";
+import { apiFetch } from "../config/api";
 const POLL_MS = 30000;
 const DISMISSED_KEY = "devops-dashboard-dismissed-alerts";
 
@@ -102,7 +101,7 @@ export default function AlertsPanel() {
   const [loading, setLoading] = useState(true);
 
   const refresh = useCallback(() => {
-    fetch(`${API_BASE}/api/workflow-runs?per_page=75`)
+    apiFetch("/api/workflow-runs?per_page=75")
       .then((r) => r.json())
       .then((data) => {
         if (Array.isArray(data)) setRuns(data);

@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-
-const API_BASE = "http://localhost:5000";
+import { apiFetch } from "../config/api";
 
 function normalize(hay, needle) {
   if (!needle) return false;
@@ -52,8 +51,8 @@ export default function SearchResults() {
     setError(null);
 
     Promise.all([
-      fetch(`${API_BASE}/api/workflow-runs?per_page=100`).then((r) => r.json()),
-      fetch(`${API_BASE}/api/deployments`).then((r) => r.json()),
+      apiFetch("/api/workflow-runs?per_page=100").then((r) => r.json()),
+      apiFetch("/api/deployments").then((r) => r.json()),
     ])
       .then(([runsData, depData]) => {
         if (cancelled) return;

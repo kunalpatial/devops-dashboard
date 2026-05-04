@@ -8,6 +8,14 @@ export default function Layout() {
 
   return (
     <div className="flex h-screen overflow-hidden bg-bg-main text-text-primary font-sans antialiased relative">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-70"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle at 14% 10%, rgb(56 189 248 / 0.08), transparent 40%), radial-gradient(circle at 86% 14%, rgb(129 140 248 / 0.08), transparent 38%)",
+        }}
+      />
       {isSidebarOpen && (
         <button
           type="button"
@@ -19,10 +27,10 @@ export default function Layout() {
 
       <Sidebar isOpen={isSidebarOpen} setIsOpen={setIsSidebarOpen} />
 
-      <div className="flex flex-col flex-1 overflow-hidden w-full min-w-0">
+      <div className="relative flex flex-col flex-1 overflow-hidden w-full min-w-0">
         <Header toggleSidebar={() => setIsSidebarOpen(!isSidebarOpen)} />
         <main className="flex-1 overflow-y-auto overflow-x-hidden">
-          <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8">
+          <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-7 sm:py-8">
             <Outlet />
           </div>
         </main>

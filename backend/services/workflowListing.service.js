@@ -2,16 +2,18 @@ const { octokit } = require("../config/octokit");
 
 /**
  * @param {number} perPage
- * @param {string} [workflowId]
+ * @param {{ owner: string, repo: string }} [repoCtx]
  */
-async function listWorkflowRuns(perPage, workflowId = "main.yml") {
-  const owner = process.env.GITHUB_OWNER;
-  const repo = process.env.GITHUB_REPO;
+async function listWorkflowRuns(
+  perPage,
+  repoCtx = {},
+) {
+  const owner = repoCtx.owner || process.env.GITHUB_OWNER;
+  const repo = repoCtx.repo || process.env.GITHUB_REPO;
 
-  const response = await octokit.actions.listWorkflowRuns({
+  const response = await octokit.actions.listWorkflowRunsForRepo({
     owner,
     repo,
-    workflow_id: workflowId,
     per_page: perPage,
   });
 

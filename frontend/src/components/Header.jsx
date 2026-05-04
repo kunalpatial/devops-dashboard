@@ -7,6 +7,7 @@ import {
 } from "react-router-dom";
 import { MdSearch, MdNotificationsNone, MdMenu, MdLogout } from "react-icons/md";
 import { useAuth } from "../context/AuthContext";
+import { getStoredRepo, setStoredRepo } from "../config/api";
 
 export default function Header({ toggleSidebar }) {
   const { user, logout } = useAuth();
@@ -14,6 +15,8 @@ export default function Header({ toggleSidebar }) {
   const location = useLocation();
   const [params] = useSearchParams();
   const [query, setQuery] = useState("");
+  const [owner, setOwner] = useState(() => getStoredRepo().owner);
+  const [repo, setRepo] = useState(() => getStoredRepo().repo);
 
   useEffect(() => {
     if (location.pathname === "/search") {
@@ -31,10 +34,19 @@ export default function Header({ toggleSidebar }) {
     navigate(`/search?q=${encodeURIComponent(q)}`);
   };
 
+  const applyRepo = (e) => {
+    e.preventDefault();
+    const nextOwner = owner.trim();
+    const nextRepo = repo.trim();
+    setStoredRepo({ owner: nextOwner, repo: nextRepo });
+    // force views using poll intervals to refresh immediately
+    navigate(0);
+  };
+
   return (
-    <header className="h-14 sm:h-16 flex items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 bg-bg-card/40 backdrop-blur-md border-b border-border-subtle shrink-0">
+    <header className="h-14 sm:h-16 flex items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 bg-bg-card/55 backdrop-blur-xl border-b border-border-subtle/80 shrink-0">
       <form
-        className="flex items-center flex-1 max-w-lg min-w-0"
+        className="flex items-center flex-1 max-w-xl min-w-0"
         onSubmit={submitSearch}
         role="search"
       >
@@ -59,10 +71,42 @@ export default function Header({ toggleSidebar }) {
             placeholder="Search runs, commits, branches…"
             autoComplete="off"
             aria-label="Search runs and deployments"
-            className="w-full bg-bg-deep/80 border border-border-default rounded-full pl-10 pr-4 py-2 text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-brand-primary/40 focus:border-brand-primary transition-shadow"
+            className="w-full bg-bg-deep/80 border border-border-default rounded-full pl-10 pr-4 py-2 text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-brand-primary/40 focus:border-brand-primary transition-shadow shadow-[inset_0_1px_0_rgb(255_255_255_/_.03)]"
           />
         </div>
       </form>
+
+      <div className="hidden lg:block shrink-0">
+        <form
+          onSubmit={applyRepo}
+          className="flex items-center gap-2 rounded-lg border border-border-default bg-bg-deep/55 px-2 py-1.5"
+          title="Choose repository (owner/repo)"
+        >
+          <input
+            type="text"
+            value={owner}
+            onChange={(e) => setOwner(e.target.value)}
+            placeholder="owner"
+            className="w-24 bg-transparent text-xs text-text-primary placeholder:text-text-muted focus:outline-none"
+            aria-label="GitHub owner"
+          />
+          <span className="text-text-muted text-xs">/</span>
+          <input
+            type="text"
+            value={repo}
+            onChange={(e) => setRepo(e.target.value)}
+            placeholder="repo"
+            className="w-24 bg-transparent text-xs text-text-primary placeholder:text-text-muted focus:outline-none"
+            aria-label="GitHub repository"
+          />
+          <button
+            type="submit"
+            className="rounded-md bg-brand-primary/20 px-2 py-1 text-[11px] font-semibold text-brand-primary hover:bg-brand-primary/25"
+          >
+            Apply
+          </button>
+        </form>
+      </div>
 
       <div className="flex items-center gap-4 sm:gap-6 shrink-0">
         <Link
@@ -92,7 +136,7 @@ export default function Header({ toggleSidebar }) {
             type="button"
             onClick={() => {
               logout();
-              navigate("/login", { replace: true });
+              navigate("/", { replace: true });
             }}
             className="p-2 rounded-lg text-text-secondary hover:text-accent-danger hover:bg-bg-elevated transition-colors shrink-0"
             aria-label="Sign out"

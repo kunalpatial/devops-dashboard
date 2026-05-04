@@ -8,8 +8,8 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { apiFetch } from "../config/api";
 
-const API_BASE = "http://localhost:5000";
 const RUNS_POLL_MS = 25000;
 const STATS_POLL_MS = 1000;
 const CHART_POINTS = 36;
@@ -55,7 +55,7 @@ export default function Dashboard() {
 
   useEffect(() => {
     const loadRuns = () => {
-      fetch(`${API_BASE}/api/workflow-runs?per_page=50`)
+      apiFetch("/api/workflow-runs?per_page=50")
         .then((r) => r.json())
         .then((data) => {
           if (Array.isArray(data)) {
@@ -76,8 +76,8 @@ export default function Dashboard() {
     const ping = async () => {
       try {
         const [h, s] = await Promise.all([
-          fetch(`${API_BASE}/health`),
-          fetch(`${API_BASE}/api/stats`),
+          apiFetch("/health"),
+          apiFetch("/api/stats"),
         ]);
         setHealthOk(h.ok && s.ok);
       } catch {
@@ -91,7 +91,7 @@ export default function Dashboard() {
 
   useEffect(() => {
     const tick = () => {
-      fetch(`${API_BASE}/api/stats`)
+      apiFetch("/api/stats")
         .then((r) => r.json())
         .then((d) => {
           const ts = Date.now();

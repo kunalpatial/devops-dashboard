@@ -74,14 +74,14 @@ export default function AiLogAnalyzer() {
           AI log analyzer
         </h2>
         <p className="mt-1 text-xs sm:text-sm text-text-secondary leading-snug max-w-3xl">
-          Paste a CI log or a digest from Logs. Requires{" "}
-          <code className="px-1 py-px rounded bg-bg-deep border border-border-default text-brand-primary text-[0.7rem] sm:text-xs">
+          Paste a CI log or a digest from Logs.{" "}
+          {/* <code className="px-1 py-px rounded bg-bg-deep border border-border-default text-brand-primary text-[0.7rem] sm:text-xs">
             GROQ_API_KEY
           </code>{" "}
           in backend{" "}
           <code className="px-1 py-px rounded bg-bg-deep border border-border-default text-text-muted text-[0.7rem] sm:text-xs">
             .env
-          </code>
+          </code> */}
           .
         </p>
       </div>
@@ -146,9 +146,8 @@ export default function AiLogAnalyzer() {
           <div className="flex-1 overflow-y-auto p-3 sm:p-4 text-xs sm:text-sm leading-relaxed text-[#e6edf3] font-mono whitespace-pre-wrap break-words">
             {!hasOutput && (
               <p className="text-text-muted text-sm font-sans leading-relaxed m-0">
-                Output appears here after you run analyze — same pane on
-                desktop and mobile, so nothing sits awkwardly below a huge blank
-                area.
+                Output appears here after you run analyze — same pane on desktop
+                and mobile, so nothing sits awkwardly below a huge blank area.
               </p>
             )}
             {loading && !analysis && (

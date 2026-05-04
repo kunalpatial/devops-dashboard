@@ -22,7 +22,7 @@ const NAV_ITEMS = [
 export default function Sidebar({ isOpen, setIsOpen }) {
   return (
     <aside
-      className={`fixed inset-y-0 left-0 z-50 w-64 bg-bg-card border-r border-border-subtle flex flex-col h-full shrink-0 shadow-soft transition-transform duration-300 ease-out md:relative md:translate-x-0 ${
+      className={`fixed inset-y-0 left-0 z-50 w-64 bg-bg-card/95 backdrop-blur-md border-r border-border-subtle flex flex-col h-full shrink-0 shadow-soft transition-transform duration-300 ease-out md:relative md:translate-x-0 ${
         isOpen ? "translate-x-0" : "-translate-x-full"
       }`}
     >
@@ -32,7 +32,7 @@ export default function Sidebar({ isOpen, setIsOpen }) {
         </div>
         <div>
           <h1 className="text-lg font-bold tracking-tight text-text-primary leading-tight">
-            DevOps Monitor
+            PulseDev
           </h1>
           <p className="text-[0.65rem] uppercase tracking-wider text-text-muted font-semibold">
             Control plane
@@ -59,6 +59,12 @@ export default function Sidebar({ isOpen, setIsOpen }) {
           </NavLink>
         ))}
       </nav>
+
+      <div className="px-4 py-4 border-t border-border-subtle/80">
+        <div className="rounded-lg border border-border-default bg-bg-deep/70 px-3 py-2 text-[11px] text-text-muted">
+          PulseDev workspace
+        </div>
+      </div>
     </aside>
   );
 }

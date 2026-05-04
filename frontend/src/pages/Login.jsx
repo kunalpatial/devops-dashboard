@@ -11,10 +11,16 @@ export default function Login() {
   const navigate = useNavigate();
   const location = useLocation();
   const rawFrom = location.state?.from;
+
+  /** After login: go to dashboard or prior protected route; never marketing/auth pages. */
   const from =
     typeof rawFrom === "string" &&
     rawFrom.startsWith("/") &&
-    !rawFrom.startsWith("/login")
+    rawFrom !== "/" &&
+    !rawFrom.startsWith("/login") &&
+    !rawFrom.startsWith("/signup") &&
+    !rawFrom.startsWith("/forgot-password") &&
+    !rawFrom.startsWith("/reset-password")
       ? rawFrom
       : "/dashboard";
 
@@ -42,13 +48,16 @@ export default function Login() {
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center px-4 py-12">
-      <div className="w-full max-w-[400px] rounded-2xl border border-border-default bg-bg-card/90 backdrop-blur-md shadow-card p-8 space-y-6">
+      <div className="w-full max-w-[430px] rounded-2xl border border-border-default bg-bg-card/90 backdrop-blur-md shadow-card p-8 space-y-6">
         <div className="text-center space-y-1">
+          <p className="text-[11px] uppercase tracking-[0.18em] text-brand-primary font-semibold">
+            Welcome back
+          </p>
           <h1 className="text-xl font-semibold text-text-primary tracking-tight">
             Sign in
           </h1>
           <p className="text-sm text-text-secondary">
-            DevOps Monitor — use your registered account
+            PulseDev — use your registered account
           </p>
         </div>
 
@@ -85,6 +94,14 @@ export default function Login() {
               placeholder="••••••••"
             />
           </div>
+          <div className="flex justify-end -mt-1">
+            <Link
+              to="/forgot-password"
+              className="text-xs font-medium text-brand-primary hover:underline"
+            >
+              Forgot password?
+            </Link>
+          </div>
 
           <button
             type="submit"
@@ -102,6 +119,12 @@ export default function Login() {
             className="text-brand-primary font-medium hover:underline"
           >
             Create one
+          </Link>
+        </p>
+
+        <p className="text-center text-xs text-text-muted pt-5">
+          <Link to="/" className="hover:text-brand-primary transition-colors">
+            ← Back to home
           </Link>
         </p>
       </div>

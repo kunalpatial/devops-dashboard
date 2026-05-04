@@ -48,8 +48,11 @@ export default function Signup() {
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center px-4 py-12">
-      <div className="w-full max-w-[400px] rounded-2xl border border-border-default bg-bg-card/90 backdrop-blur-md shadow-card p-8 space-y-6">
+      <div className="w-full max-w-[430px] rounded-2xl border border-border-default bg-bg-card/90 backdrop-blur-md shadow-card p-8 space-y-6">
         <div className="text-center space-y-1">
+          <p className="text-[11px] uppercase tracking-[0.18em] text-brand-primary font-semibold">
+            Create your workspace
+          </p>
           <h1 className="text-xl font-semibold text-text-primary tracking-tight">
             Create account
           </h1>
@@ -139,6 +142,12 @@ export default function Signup() {
             className="text-brand-primary font-medium hover:underline"
           >
             Sign in
+          </Link>
+        </p>
+
+        <p className="text-center text-xs text-text-muted pt-5">
+          <Link to="/" className="hover:text-brand-primary transition-colors">
+            ← Back to home
           </Link>
         </p>
       </div>

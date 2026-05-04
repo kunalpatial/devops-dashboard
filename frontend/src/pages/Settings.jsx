@@ -65,13 +65,13 @@ export default function Settings() {
 
   const handleLogout = () => {
     logout();
-    navigate("/login", { replace: true });
+    navigate("/", { replace: true });
     toast.info("Signed out");
   };
 
   return (
-    <div className="max-w-2xl space-y-8">
-      <div>
+    <div className="max-w-3xl space-y-8">
+      <div className="rounded-xl border border-border-subtle bg-bg-card/50 backdrop-blur-sm px-5 py-4">
         <h1 className="text-2xl font-bold text-text-primary tracking-tight">
           Settings
         </h1>

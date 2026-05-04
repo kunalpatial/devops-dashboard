@@ -2,10 +2,19 @@ const workflowRunLogsService = require("../services/workflowRunLogs.service");
 const workflowListingService = require("../services/workflowListing.service");
 const deploymentModel = require("../models/deployment.model");
 const { githubHttpStatus } = require("../utils/githubErrors");
+const { resolveGithubRepo } = require("../utils/githubRepo");
 
-async function list(_req, res) {
+async function list(req, res) {
   try {
-    const runs = await workflowListingService.listWorkflowRuns(5);
+    const repoCtx = resolveGithubRepo(req);
+    if (!repoCtx.ok) {
+      return res.status(repoCtx.status).json({
+        error: repoCtx.error,
+        details: repoCtx.details,
+      });
+    }
+
+    const runs = await workflowListingService.listWorkflowRuns(5, repoCtx);
     const deployments = runs.map(deploymentModel.mapWorkflowRunToDeployment);
     res.json(deployments);
   } catch (err) {
@@ -14,16 +23,14 @@ async function list(_req, res) {
 }
 
 async function getLogs(req, res) {
-  const owner = (process.env.GITHUB_OWNER || "").trim();
-  const repo = (process.env.GITHUB_REPO || "").trim();
-
-  if (!owner || !repo) {
-    return res.status(503).json({
-      error: "GitHub repo is not configured on the server",
-      details:
-        "Set GITHUB_OWNER and GITHUB_REPO in backend/.env. If you use Docker, ensure docker-compose passes env_file: ./backend/.env and restart the stack.",
+  const repoCtx = resolveGithubRepo(req);
+  if (!repoCtx.ok) {
+    return res.status(repoCtx.status).json({
+      error: repoCtx.error,
+      details: repoCtx.details,
     });
   }
+  const { owner, repo } = repoCtx;
 
   if (!process.env.GITHUB_TOKEN?.trim()) {
     return res.status(503).json({

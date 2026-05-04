@@ -11,21 +11,24 @@ import AlertsPanel from "./components/AlertsPanel";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import Settings from "./pages/Settings";
+import Home from "./pages/Home";
+import ForgotPassword from "./pages/ForgotPassword";
+import ResetPassword from "./pages/ResetPassword";
 
 const App = () => {
   return (
     <Routes>
+      <Route path="/" element={<Home />} />
       <Route path="/login" element={<Login />} />
       <Route path="/signup" element={<Signup />} />
+      <Route path="/forgot-password" element={<ForgotPassword />} />
+      <Route path="/reset-password" element={<ResetPassword />} />
 
       <Route element={<ProtectedRoute />}>
-        <Route path="/" element={<Layout />}>
-          <Route index element={<Navigate to="/dashboard" replace />} />
+        <Route element={<Layout />}>
           <Route path="dashboard" element={<Dashboard />} />
           <Route path="search" element={<SearchResults />} />
-
           <Route path="servers" element={<HealthPanel />} />
-
           <Route path="deployments" element={<DeploymentPanel />} />
           <Route path="logs" element={<LogsPanel />} />
           <Route path="ai-analyzer" element={<AiLogAnalyzer />} />
@@ -33,6 +36,8 @@ const App = () => {
           <Route path="settings" element={<Settings />} />
         </Route>
       </Route>
+
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 };
