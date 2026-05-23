@@ -21,5 +21,7 @@ jobs:
       - name: Verify Files (Debug Step)
         # This will list files so we can see what the runner sees
         run: ls -R
+        - name: Break the build
+        run: exit 1
 
       
